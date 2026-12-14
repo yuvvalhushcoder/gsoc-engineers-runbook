@@ -38,10 +38,24 @@ git remote -v
 ### 2. Never Work on `main` — Create a Focused Branch
 ```bash
 git fetch upstream
-git checkout -b fix/issue-1234-null-cursor upstream/main
+git checkout --no-track -b fix/issue-1234-null-cursor upstream/main
 ```
 
-### 3. Keep Your Branch Clean with `git rebase` (No Messy Merge Commits)
+### 3. Commit Your Changes and Push to Your Fork
+
+The branch starts at `upstream/main`. With `--no-track`, it won't track the project's main branch. After editing and testing, replace `path/to/file` with the file you changed and adjust the commit message.
+
+```bash
+git status --short
+git add -- path/to/file
+git diff --cached
+git commit -m "Fix null cursor handling"
+git push -u origin fix/issue-1234-null-cursor
+```
+
+The first push sets your fork's branch as the tracking branch. Check it with `git branch -vv` and look for `[origin/fix/issue-1234-null-cursor]`. On GitHub, open a pull request from that branch to the original project's `main` branch. For later commits, use `git push` unless you've rewritten history.
+
+### 4. Keep Your Branch Clean with `git rebase` (No Messy Merge Commits)
 When `upstream/main` moves forward while your PR is open, rebase your branch cleanly instead of creating `"Merge branch 'main' into..."` commits:
 ```bash
 git fetch upstream
@@ -57,7 +71,7 @@ git rebase --continue
 # (Or abort safely at any time with: git rebase --abort)
 ```
 
-### 4. Squash WIP Commits Before Requesting Review (`git rebase -i`)
+### 5. Squash WIP Commits Before Requesting Review (`git rebase -i`)
 Maintainers do not want to see 12 commits named `"wip"`, `"fix typo"`, `"try again"`. Squash them into 1 atomic commit:
 ```bash
 git rebase -i upstream/main
