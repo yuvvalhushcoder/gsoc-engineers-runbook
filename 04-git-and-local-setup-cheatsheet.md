@@ -15,8 +15,8 @@ Do **not** try to read a repository from top to bottom. Use this 4-step surgical
      ```bash
      git grep -n "exact_error_or_flag_name"
      ```
-3. **Add a Intentional Breakpoint or `print` / `console.log`**:
-   - Change 1 line in the suspected function, re-run the single test, and watch it fail. Now you have 100% proof that your local code path is active.
+3. **Add an Intentional Breakpoint or `print` / `console.log`**:
+   - Set a breakpoint or add a temporary log message in the function you want to check. Run the same test again. If the debugger pauses there or you see your message, the test reached that line. Remove any temporary logging before committing.
 4. **Read `git log -p -n 5 <file>`**:
    - See the last 5 commits that touched that file and which PRs they belonged to. Copy the coding style, test style, and commit message convention of those merged PRs.
 
